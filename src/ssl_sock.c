@@ -5094,7 +5094,7 @@ static int ssl_sock_tai_for_each_pem(const char *path, int (*cb)(BIO *bio, void 
 
 static int ssl_sock_tai_keys_cb(BIO *bio, void *arg)
 {
-	return SSL_parse_private_keys(bio, arg);
+	return SSL_parse_pem_private_keys(bio, arg);
 }
 
 /* what ssl_sock_tai_chains_cb() needs from ssl_sock_load_tai_credentials() */
@@ -5107,7 +5107,7 @@ static int ssl_sock_tai_chains_cb(BIO *bio, void *arg)
 {
 	struct ssl_sock_tai_chains_arg *a = arg;
 
-	return SSL_parse_certificates_with_properties(bio, a->keys, a->creds);
+	return SSL_parse_pem_credentials(bio, a->keys, a->creds);
 }
 
 /* Adds the chains in <chains>, a PEM file or directory, to <ctx> as
